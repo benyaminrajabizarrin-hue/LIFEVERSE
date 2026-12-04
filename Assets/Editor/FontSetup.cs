@@ -23,7 +23,7 @@ namespace LifeVerse.Editor {
             var font=AssetDatabase.LoadAssetAtPath<Font>(sourcePath);
             if(font==null) { AssetDatabase.ImportAsset(sourcePath,ImportAssetOptions.ForceUpdate); font=AssetDatabase.LoadAssetAtPath<Font>(sourcePath); }
             if(font==null) { Debug.LogError("Could not import Noto Sans Arabic font."); return; }
-            var asset=TMP_FontAsset.CreateFontAsset(font);
+            var asset=TMP_FontAsset.CreateFontAsset(font, 90, 9, GlyphRenderMode.SDFAA, 1024, 1024, AtlasPopulationMode.Dynamic, true);
             if(asset==null) { Debug.LogError("Could not create TMP font asset."); return; }
             Directory.CreateDirectory("Assets/Resources");
             AssetDatabase.CreateAsset(asset,assetPath);
