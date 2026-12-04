@@ -3,11 +3,11 @@
 پروژه Unity + C# برای ساخت یک شبیه‌ساز زندگی آفلاین و فارسی.
 
 ## ساخت APK از GitHub Actions
-1. در حساب Unity یک مجوز Personal رایگان فعال کن و فایل/متن مجوز را به صورت Secret با نام `UNITY_LICENSE` در GitHub repository secrets ذخیره کن.
+1. مجوز Unity Personal را فعال کن و محتوای فایل `.ulf` را در Secret با نام `UNITY_LICENSE` قرار بده. همچنین دو Secret با نام‌های `UNITY_EMAIL` و `UNITY_PASSWORD` برای حساب Unity بساز. این اطلاعات را فقط در GitHub Secrets وارد کن و در چت یا مخزن عمومی منتشر نکن.
 2. در مخزن، زبانه Actions را باز کن و workflow با نام **Build Android APK** را اجرا کن.
 3. پس از پایان موفق، فایل `LIFEVERSE-Android-APK` را از بخش Artifacts همان اجرا دریافت کن.
 
-> GitHub Actions نمی‌تواند بدون مجوز Unity که در Secret قرار می‌گیرد، Editor را اجرا و APK بسازد. این مخزن اکنون workflow ساخت را دارد؛ APK فقط بعد از اجرای موفق workflow تولید می‌شود.
+> GitHub Actions بدون اطلاعات فعال‌سازی Unity نمی‌تواند Editor را اجرا کند. این مخزن اکنون workflow ساخت را دارد؛ APK فقط بعد از اجرای موفق workflow تولید می‌شود. راهنمای رسمی فعال‌سازی: https://game.ci/docs/github/activation/
 
 ## امکانات پایه
 - ساخت شخصیت، انتخاب نام، کشور و شهر
