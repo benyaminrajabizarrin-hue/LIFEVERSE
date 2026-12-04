@@ -14,7 +14,7 @@ namespace LifeVerse {
             var go=new GameObject("RTL Label",typeof(RectTransform),typeof(RTLTextMeshPro));
             go.transform.SetParent(parent,false);
             var t=go.GetComponent<RTLTextMeshPro>();
-            t.text=value; t.fontSize=size; t.color=White; t.alignment=alignment;
+            t.text=value; t.fontSize=size; t.color=White; t.alignment=alignment;\n            var persianFont=Resources.Load<TMP_FontAsset>("NotoSansArabic SDF");\n            if(persianFont!=null) t.font=persianFont;
             t.enableWordWrapping=true; t.isRightToLeftText=true; t.Farsi=true;
             var le=go.AddComponent<LayoutElement>(); le.preferredHeight=size*2.15f;
             return t;
