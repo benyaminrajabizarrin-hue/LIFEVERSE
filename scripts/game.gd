@@ -27,6 +27,12 @@ var root_box: VBoxContainer
 var event_box: VBoxContainer
 
 func _ready() -> void:
+	layout_direction = Control.LAYOUT_DIRECTION_RTL
+	var persian_font = load("res://assets/fonts/NotoSansArabic.ttf")
+	if persian_font:
+		var ui_theme := Theme.new()
+		ui_theme.default_font = persian_font
+		theme = ui_theme
 	rng.randomize()
 	_load_game()
 	_build_ui()
