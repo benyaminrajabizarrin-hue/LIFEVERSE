@@ -1,43 +1,30 @@
-name: Build Android APK
+name: Build LIFEVERSE Android APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, master]
 
 jobs:
   build:
-    name: Unity Android build
     runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Download Persian-capable Noto font
+      - name: Download Persian font
         run: |
-          mkdir -p Assets/Fonts
-          curl -L --fail --retry 3 "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansArabic/hinted/ttf/NotoSansArabic-Regular.ttf" -o Assets/Fonts/NotoSansArabic-Regular.ttf
-          curl -L --fail --retry 3 "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansArabic/OFL.txt" -o Assets/Fonts/OFL.txt || true
-
-      - name: Build Android APK
-        uses: game-ci/unity-builder@v4
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-        with:
-          projectPath: .
-          unityVersion: 2022.3.62f1
-          targetPlatform: Android
-          buildsPath: builds
-          buildName: LIFEVERSE
-          androidAppBundle: false
-          allowDirtyBuild: true
-
-      - name: Upload APK artifact
+          mkdir -p assets/fonts builds
+          curl -L --fail "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansArabic/hinted/ttf/NotoSansArabic-Regular.ttf" -o assets/fonts/NotoSansArabic.ttf
+      - name: Import project
+        run: godot --headless --editor --path . --quit
+      - name: Export Android APK
+        run: godot --headless --path . --export-debug Android builds/LIFEVERSE.apk
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: LIFEVERSE-Android-APK
-          path: builds/Android/*.apk
+          path: builds/LIFEVERSE.apk
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 14
