@@ -16,7 +16,7 @@ jobs:
       - name: Download Persian font
         run: |
           mkdir -p assets/fonts builds
-          curl -L --fail "https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansArabic/hinted/ttf/NotoSansArabic-Regular.ttf" -o assets/fonts/NotoSansArabic.ttf
+          python3 -c "import urllib.request; urllib.request.urlretrieve(\u0027https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansArabic/hinted/ttf/NotoSansArabic-Regular.ttf\u0027, \u0027assets/fonts/NotoSansArabic.ttf\u0027)"
       - name: Import project
         run: godot --headless --editor --path . --quit
       - name: Export Android APK
